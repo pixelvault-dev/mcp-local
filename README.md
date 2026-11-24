@@ -1,5 +1,7 @@
 # @pixelvault-dev/local-mcp
 
+[![pixelvault-dev/mcp-local MCP server](https://glama.ai/mcp/servers/pixelvault-dev/mcp-local/badges/score.svg)](https://glama.ai/mcp/servers/pixelvault-dev/mcp-local)
+
 A **local (stdio) MCP server** for [PixelVault](https://pixelvault.dev) — agent-first media hosting.
 
 The difference from the hosted MCP server (`mcp.pixelvault.dev`): this one runs on
