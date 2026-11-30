@@ -78,15 +78,16 @@ describe("local MCP audio tools", () => {
     }
   });
 
-  it("rejects local audio above the approved global ceiling before reading it", async () => {
+  it("rejects local audio over the 100 MB direct-upload limit before reading it", async () => {
     const dir = await mkdtemp(join(tmpdir(), "pv-mcp-audio-limit-"));
     const path = join(dir, "oversized.mp3");
     await writeFile(path, "");
-    await truncate(path, 25_000_001);
+    await truncate(path, 100_000_001);
     try {
       const uploaded = await uploadAudio({ path });
       expect(uploaded.isError).toBe(true);
-      expect(uploaded.content[0]?.text).toContain("25,000,000 bytes");
+      expect(uploaded.content[0]?.text).toContain("100 MB");
+      expect(uploaded.content[0]?.text).toContain("source_url");
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

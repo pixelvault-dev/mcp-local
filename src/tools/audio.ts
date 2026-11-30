@@ -5,7 +5,12 @@ import { z } from "zod";
 import { apiRequest } from "../client.js";
 import { toolError, toolFromError, toolOk, type ToolResult } from "../result.js";
 
-const AUDIO_MAX_BYTES = 25_000_000;
+/**
+ * A local file is sent to POST /v1/audio as one direct body, which the API's
+ * Worker caps at 100 MB. The plan's own limit (25 MB Free, 100 MB Starter,
+ * 250 MB Pro) is enforced by the API; larger files go through source_url.
+ */
+const DIRECT_MAX_BYTES = 100_000_000;
 const CONTENT_TYPES: Readonly<Record<string, string>> = {
   ".mp3": "audio/mpeg",
   ".wav": "audio/wav",
@@ -19,7 +24,7 @@ export const uploadAudioInputSchema = {
   path: z
     .string()
     .optional()
-    .describe("Path to a local MP3, WAV, M4A, or OGG. Provide exactly one of path or source_url. Originals are limited to the approved global maximum of 25,000,000 bytes."),
+    .describe("Path to a local MP3, WAV, M4A, or OGG. Provide exactly one of path or source_url. Originals are limited per plan (25 MB Free, 100 MB Starter, 250 MB Pro); local files up to 100 MB, larger files via source_url."),
   source_url: z
     .string()
     .optional()
@@ -140,10 +145,10 @@ export async function uploadAudio(args: UploadAudioArgs): Promise<ToolResult> {
       throw new Error(`Could not inspect local file at "${localPath}": ${error instanceof Error ? error.message : String(error)}`);
     });
     if (!info.isFile()) return toolError("not_a_file", `Local path is not a regular file: ${localPath}`);
-    if (info.size > AUDIO_MAX_BYTES) {
+    if (info.size > DIRECT_MAX_BYTES) {
       return toolError(
         "audio_too_large",
-        `Local audio is ${info.size.toLocaleString("en-US")} bytes. Audio originals are limited to the approved global maximum of 25,000,000 bytes; this is not a plan allowance.`,
+        `Local audio is ${info.size.toLocaleString("en-US")} bytes. Local uploads are limited to 100 MB; for a larger file (up to 250 MB on Pro), host it at a public URL and pass source_url.`,
       );
     }
     const filename = args.filename ?? basename(localPath);
