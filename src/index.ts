@@ -283,7 +283,7 @@ function buildServer(): McpServer {
       description:
         "Upload a local MP3, WAV, M4A, or OGG path or securely import a public HTTP(S) URL. " +
         "Supports public/private access, deletion TTL, folder, collection, metadata, private URL expiry, and replay-safe idempotency. " +
-        "The server validates actual container/codec bytes. Originals are limited to the approved global 25,000,000-byte maximum, not a plan allowance.",
+        "The server validates actual container/codec bytes. Originals are limited per plan: 25 MB Free, 100 MB Starter, 250 MB Pro; local files up to 100 MB, larger files via source_url.",
       inputSchema: uploadAudioInputSchema,
     },
     (args) => uploadAudio(args)

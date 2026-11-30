@@ -88,8 +88,9 @@ Media API results keep canonical `url` and include optional `branded_url` when t
 3. Resume with `get_audio`; while status is `pending` or `processing`, wait and call it again. Or call `enrich_audio` with `wait: true` and a bounded `timeout_seconds`.
 4. On `complete`, return the original plus available text, WebVTT, and timestamped JSON URLs. Use `sign_audio_url` to refresh all private URLs.
 
-Audio originals and enrichment sources have an approved global maximum of 25,000,000 bytes; enrichment additionally
-accepts up to 10 minutes. The file ceiling is not a plan allowance. Audio and video enrichment share the existing
+Audio originals are limited per plan: 25 MB on Free, 100 MB on Starter, 250 MB on Pro. A local `path` is sent in one
+request of up to 100 MB; import larger files with `source_url`. Enrichment accepts sources up to 25,000,000 bytes and
+10 minutes. Audio and video enrichment share the existing
 plan allowance. A local wait timeout does not cancel the server job. The original is preserved without transcoding;
 editing, conversion, HLS/DASH, summaries, chapters, show notes, promo copy, and storyboards remain unsupported.
 Private audio never falls back to a public URL.
