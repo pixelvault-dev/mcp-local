@@ -2,7 +2,7 @@
 
 [![pixelvault-dev/mcp-local MCP server](https://glama.ai/mcp/servers/pixelvault-dev/mcp-local/badges/score.svg)](https://glama.ai/mcp/servers/pixelvault-dev/mcp-local)
 
-A **local (stdio) MCP server** for [PixelVault](https://pixelvault.dev) — agent-first media hosting.
+A **local (stdio) MCP server** for [PixelVault](https://pixelvault.dev) — agent-first media hosting. It calls the same [image hosting API](https://pixelvault.dev/image-hosting-api/) as the CLI and SDKs.
 
 The difference from the hosted MCP server (`mcp.pixelvault.dev`): this one runs on
 **your** machine, so it can upload a local image, PDF, MP4, MP3, WAV, M4A, or OGG by path. It reads the
